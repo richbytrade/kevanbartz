@@ -366,6 +366,13 @@
         .scan-line{animation:scan 3s ease-in-out infinite alternate}
         @keyframes scan{from{translate:0 -48px}to{translate:0 48px}}
         .still .scan-line{animation:none}
+        #blog{scroll-margin-top:80px;padding-block:clamp(40px,6vw,80px)}
+        #blog article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,4vw,50px)}
+        #blog video{display:block;width:100%;aspect-ratio:16/9;background:#111;border-radius:16px}
+        #blog h3{font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-.04em;text-wrap:balance;margin:12px 0 16px}
+        #blog a:hover{text-decoration:underline;text-underline-offset:4px}
+        #blog a:focus-visible{outline:2px solid #ffb137;outline-offset:5px}
+        @media(max-width:767px){#blog article{grid-template-columns:1fr}#blog h2{font-size:14px}}
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-200 antialiased">
@@ -498,6 +505,29 @@
             </a>
         </div>
     </header>
+
+    <section id="blog" aria-labelledby="latest-heading" class="max-w-5xl mx-auto px-6">
+        <div class="flex items-center justify-between gap-4 mb-6">
+            <h2 id="latest-heading" class="section-header uppercase">Latest from the blog</h2>
+            <a href="/blog.html" class="text-sm text-zinc-300 whitespace-nowrap">All posts <span aria-hidden="true">→</span></a>
+        </div>
+        <article>
+            <figure>
+                <video controls muted playsinline preload="none" poster="/manhattan-dusk.jpg" src="/manhattan-dusk.mp4" aria-label="Manhattan skyline at dusk, silent AI-generated video"></video>
+                <figcaption class="mt-3 flex items-center justify-between gap-2 text-sm">
+                    <a class="text-amber-400" href="/manhattan-dusk.mp4" target="_blank" rel="noopener">Watch Manhattan video <span aria-hidden="true">↗</span></a>
+                    <span class="text-zinc-400">0:06</span>
+                </figcaption>
+            </figure>
+            <div>
+                <div class="text-sm text-zinc-400"><time datetime="2026-12-28">December 28, 2026</time> · 6 min read</div>
+                <h3 class="font-display text-white"><a href="/blog-businesses-are-supposed-to-make-money.html">Somewhere Along the Way, We Forgot That Businesses Are Supposed to Make Money</a></h3>
+                <p class="text-zinc-300 leading-relaxed mb-5">If you stopped raising money tomorrow, would you still have a business six months from now?</p>
+                <a class="font-semibold text-amber-400" href="/blog-businesses-are-supposed-to-make-money.html">Read the article <span aria-hidden="true">→</span></a>
+            </div>
+        </article>
+    </section>
+    <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- ABOUT -->
     <section id="about" class="max-w-5xl mx-auto px-6 pt-20 pb-16">
