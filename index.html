@@ -313,6 +313,55 @@
         .mindset-glow--amber { background: #f59e0b; }
         .mindset-glow--green { background: #556b2f; }
         /* ── END MINDSET BENTO ─────────────────────────────────── */
+        header .hero-bg{position:absolute;inset:80px 0 0 42%;background-position:center 22%;filter:brightness(2.05) grayscale(1);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+        header .hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,#09090b,transparent 40%)}
+        #currents{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+        header>div.z-20{width:100%;padding-block:52px 80px}
+        header h1.font-display{font-size:clamp(72px,9.4vw,144px);letter-spacing:-.075em;color:white}
+        header h1 span{color:#ffb137}
+        header .inline-flex.backdrop-blur{padding:0;background:none;border:none;backdrop-filter:none}
+        header .tracking-wider,header .glass>div:first-child,.section-header{color:#abbf81}
+        header .grid{grid-template-columns:auto auto auto;max-width:520px;gap:0;border-block:1px solid #ffffff30;padding:18px 0}
+        header .glass{padding:0;background:none;border:0;border-radius:0;backdrop-filter:none}
+        header .metric-value{font-size:clamp(16px,2.1vw,26px);line-height:1.3}
+        header .glass:nth-child(2) .metric-value{text-transform:none;font-size:clamp(15px,2vw,24px)}
+        #motion{position:absolute;bottom:24px;right:24px;color:white;background:#121212bb;border:1px solid #ffffff55;padding:10px 17px;border-radius:25px;font-size:13px;z-index:21}
+        .featured-venture{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:center;background:linear-gradient(110deg,#17181a,#1a2015);border:1px solid #424734;padding:clamp(24px,4vw,52px);border-radius:24px;margin-bottom:24px;scroll-margin-top:100px}
+        .featured-venture h3{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;color:white}
+        .lf-label{color:#b7ca8a;font:600 12px monospace;text-transform:uppercase;letter-spacing:.15em}
+        .featured-venture p{line-height:1.7;color:#d4d4d8;margin:8px 0 22px}
+        .featured-venture a{color:#ffc261;font-weight:600}
+        .featured-venture a:hover{text-decoration:underline}
+        .featured-venture figure{text-align:center;font-size:13px;color:#c5c9bd}
+        .featured-venture svg{width:min(100%,220px);margin:0 auto 12px}
+        .featured-venture circle:last-of-type{animation:slice 4s ease-in-out infinite}
+        @keyframes slice{50%{translate:6px -6px}}
+        .still #litefraction circle,.still header *{animation:none!important}
+        .mindset-bento{grid-auto-rows:auto}
+        .mindset-body{color:#acacb5}
+        @media(min-width:901px){.mindset-card:last-child{grid-column:span 3}}
+        @media(min-width:768px) and (max-width:1000px){nav .gap-x-9{column-gap:12px}}
+        @media(max-width:767px){
+            header .hero-bg{inset:80px 0 auto 12%;height:460px;background-position:center top;mask-image:linear-gradient(0deg,transparent,#000 55%);opacity:.8}
+            header .hero-shade{background:linear-gradient(90deg,#09090ba8,transparent 90%)}
+            header>div.z-20{padding-top:215px;padding-bottom:72px}
+            header .grid{display:flex;justify-content:space-between;margin-bottom:24px}
+            header .glass>div:first-child{font-size:10px;letter-spacing:.06em}
+            header .flex-wrap{gap:8px}
+            header .flex-wrap a{padding:13px 14px;font-size:14px}
+            header p.max-w-lg{font-size:20px}
+            .featured-venture{grid-template-columns:1fr}
+            .featured-venture svg{width:166px}
+            section h2.font-display{font-size:clamp(36px,9vw,54px)}
+            #mobile-menu{overflow:auto}
+        }
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+        #liteparser{background:linear-gradient(115deg,#17181a,#142122);border-color:#334344}
+        #liteparser .lf-label{color:#94d7ca}
+        #liteparser svg{width:min(100%,280px)}
+        .scan-line{animation:scan 3s ease-in-out infinite alternate}
+        @keyframes scan{from{translate:0 -48px}to{translate:0 48px}}
+        .still .scan-line{animation:none}
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-200 antialiased">
@@ -376,12 +425,10 @@
 
     <!-- HERO -->
     <header class="min-h-[100dvh] flex items-center pt-20 relative overflow-hidden">
-        <!-- Video Background -->
-        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0" poster="">
-            <source src="https://belmontknight.com/wp-content/uploads/2022/06/Skyscrapers-91744.mp4" type="video/mp4">
-        </video>
-        <!-- Dark gradient overlay for text readability -->
-        <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/30 to-zinc-950/75 z-10"></div>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-shade"></div>
+        <canvas id="currents" aria-hidden="true"></canvas>
+        <button type="button" id="motion">Pause motion</button>
         
         <div class="max-w-5xl mx-auto px-6 pb-16 relative z-20">
             <div class="max-w-3xl">
@@ -392,11 +439,11 @@
                 </div>
 
                 <h1 class="font-display text-7xl md:text-8xl leading-[0.9] tracking-tighter font-semibold mb-4">
-                    KEVAN<br>BARTZ
+                    KEVAN<br>BARTZ<span>.</span>
                 </h1>
                 
                 <p class="max-w-lg text-2xl md:text-3xl text-zinc-300 tracking-tight mb-8">
-                    Scrappy entrepreneur.<br>
+                    Entrepreneur &amp; investor.<br>
                     Inventor &amp; futurist.<br>
                     Free thinker building what matters.
                 </p>
@@ -409,7 +456,7 @@
                     </div>
                     <div class="glass rounded-3xl px-5 py-4 border border-white/10">
                         <div class="text-[#556b2f] text-xs tracking-[2px] font-medium mb-1">GREEN TECH</div>
-                        <div class="metric-value text-white">WAVE + PIPELINE</div>
+                        <div class="metric-value text-white">Wave + Pipeline</div>
                     </div>
                     <div class="glass rounded-3xl px-5 py-4 border border-white/10">
                         <div class="text-[#556b2f] text-xs tracking-[2px] font-medium mb-1">PREVIOUS EXITS</div>
@@ -440,7 +487,7 @@
         </div>
         
         <!-- Scroll indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:block">
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 hidden md:block z-30">
             <a href="#about" class="flex flex-col items-center text-xs tracking-widest text-zinc-500 hover:text-zinc-300 transition-colors">
                 <span>SCROLL TO BEGIN</span>
                 <i class="fa-solid fa-chevron-down mt-1.5 text-lg animate-bounce"></i>
@@ -457,9 +504,9 @@
                 <h2 class="font-display text-6xl tracking-tighter leading-none mb-8">A builder who thinks differently.</h2>
                 
                 <div class="prose prose-invert max-w-none text-[15px] leading-relaxed text-zinc-300 space-y-6">
-                    <p>Kevan Bartz is a <span class="font-semibold text-white">scrappy entrepreneur</span>, technology enthusiast, inventor, and investor who operates with the clarity of an abstract thinker and the conviction of a futurist. Based in New York City, he has spent more than a decade founding and scaling companies that create tangible value.</p>
+                    <p>Kevan Bartz is an <span class="font-semibold text-white">entrepreneur</span>, technology enthusiast, inventor, and investor who operates with the clarity of an abstract thinker and the conviction of a futurist. Based in New York City, he has spent more than a decade founding and scaling companies that create tangible value.</p>
                     
-                    <p>He successfully exited <span class="font-semibold text-white">Belmont Knight and Associates</span> via acquisition for $25 million, and previously exited <span class="font-semibold text-white">Lite Garden Inc.</span> and <span class="font-semibold text-white">NextGen Business Services</span> for a combined $14 million — bringing his total exits to <span class="font-semibold text-[#f59e0b]">$39 million</span>. He recently launched <span class="font-semibold text-[#f59e0b]">Lite Garden Capital</span>, a private equity platform applying minimalist principles and scrappy execution to high-conviction acquisitions across technology, infrastructure, and growth sectors.</p>
+                    <p>He successfully exited <span class="font-semibold text-white">Belmont Knight and Associates</span> via acquisition for $25 million, and previously exited <span class="font-semibold text-white">Lite Garden Inc.</span> and <span class="font-semibold text-white">NextGen Business Services</span> for a combined $14 million — bringing his total exits to <span class="font-semibold text-[#f59e0b]">$39 million</span>. He recently launched <span class="font-semibold text-[#f59e0b]">Lite Garden Capital</span>, a private equity platform applying minimalist principles and disciplined execution to high-conviction acquisitions across technology, infrastructure, and growth sectors.</p>
                     
                     <p>His intellectual property underpins multiple leading sports fantasy and online gambling platforms—quietly powering user experiences for millions while generating significant returns through strategic licensing and partnerships.</p>
                     
@@ -489,8 +536,45 @@
     <section id="ventures" class="max-w-5xl mx-auto px-6 pt-16 pb-20">
         <div class="section-header mb-3">02 / VENTURES</div>
         <h2 class="font-display text-6xl tracking-tighter mb-4">Companies built. Exits realized. Capital deployed.</h2>
-        <p class="max-w-xl text-lg text-zinc-400 mb-10">From scrappy founding to successful exits and now deploying significant institutional capital through Lite Garden Capital.</p>
+        <p class="max-w-xl text-lg text-zinc-400 mb-10">My work spans document automation, startup funding, business services and energy technology.</p>
+        <article id="litefraction" class="featured-venture">
+            <div>
+                <div class="lf-label">Featured venture</div>
+                <h3 class="font-display">LiteFraction</h3>
+                <p>I built LiteFraction to explore how people who back a startup could have a voice in its decisions. In the demo, you can browse sample companies, buy fractions with simulated funds and vote on proposals. Your vote carries the same weight as your share of the company.</p>
+                <a href="https://litefraction.com/" target="_blank" rel="noopener noreferrer">Explore the LiteFraction demo <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure>
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                    <circle cx="110" cy="110" r="86" fill="none" stroke="#41483a" stroke-width="26" pathLength="20" stroke-dasharray=".94 .06"/>
+                    <circle cx="110" cy="110" r="86" fill="none" stroke="#f7af36" stroke-width="26" pathLength="20" stroke-dasharray=".94 .06 .94 .06 .94 .06 .94 .06 .94 16" transform="rotate(-90 110 110)"/>
+                    <text x="110" y="118" text-anchor="middle" fill="white" font-size="32" font-weight="600">25%</text>
+                </svg>
+                <figcaption>Example: 25% ownership, 25% voting power</figcaption>
+            </figure>
+        </article>
 
+        <article id="liteparser" class="featured-venture">
+            <div>
+                <div class="lf-label">Featured venture</div>
+                <h3 class="font-display">LiteParser</h3>
+                <p>I built LiteParser for teams that spend hours copying information from documents into spreadsheets. Describe the fields you need in plain language, and LiteParser uses AI to extract them from contracts, invoices and scans. Review the results in a table, then export to CSV.</p>
+                <a href="https://www.liteparser.com/" target="_blank" rel="noopener noreferrer">Visit LiteParser.com <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure>
+                <svg viewBox="0 0 280 200" fill="none" aria-hidden="true">
+                    <rect x="10" y="26" width="106" height="148" rx="8" fill="#1a2b2c" stroke="#65958d"/>
+                    <path d="M28 51h40M28 74h69M28 87h50M28 100h63M28 128h68M28 142h49" stroke="#96b9b4" stroke-width="5"/>
+                    <g class="scan-line"><path d="M1 100h124" stroke="#9effec" stroke-width="14" opacity=".18"/><path d="M1 100h124" stroke="#9effec" stroke-width="2"/></g>
+                    <path d="M131 100h19m-7-7 7 7-7 7" stroke="#ffb137" stroke-width="2"/>
+                    <rect x="164" y="44" width="106" height="112" rx="6" stroke="#65958d"/>
+                    <path d="M164 58h106" stroke="#95ddcf" stroke-width="23"/>
+                    <path d="M164 98h106M164 127h106M217 69v87" stroke="#65958d"/>
+                    <path d="M174 84h26m29 0h28m-83 29h32m23 0h19m-74 29h18m37 0h29" stroke="#96b9b4" stroke-width="4"/>
+                </svg>
+                <figcaption>From a scanned document to a spreadsheet</figcaption>
+            </figure>
+        </article>
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Lite Garden Capital (Current Flagship) -->
             <div class="pro-card bg-zinc-900 border border-[#556b2f]/40 rounded-3xl p-8 flex flex-col ring-1 ring-[#556b2f]/30">
@@ -648,7 +732,7 @@
                 <div class="mindset-icon-wrap">
                     <i class="fa-solid fa-fist-raised"></i>
                 </div>
-                <h3 class="mindset-title">Scrappy Entrepreneur</h3>
+                <h3 class="mindset-title">Entrepreneur</h3>
                 <p class="mindset-body">Resourceful execution. No excuses. Built multiple companies from the ground up with grit, creativity, and relentless focus on outcomes.</p>
                 <div class="mindset-glow mindset-glow--amber"></div>
             </div>
@@ -959,7 +1043,7 @@
                         
                         window.scrollTo({
                             top: offsetPosition,
-                            behavior: 'smooth'
+                            behavior: document.body.classList.contains('still') ? 'instant' : 'smooth'
                         });
                     }
                 });
@@ -1072,5 +1156,48 @@
         });
     </script>
 
+<script>
+(() => {
+ const c=document.querySelector('#currents'), ctx=c.getContext('2d'), button=document.querySelector('#motion');
+ const pref=matchMedia('(prefers-reduced-motion: reduce)');
+ let w=c.clientWidth,h=c.clientHeight,frame,visible=true,paused=pref.matches,phase=0,last=0,aim=0,shift=0;
+ function paint(){
+   ctx.clearRect(0,0,w,h);
+   const grad=ctx.createLinearGradient(0,0,w,0);
+   grad.addColorStop(0,'#f9bc4400');grad.addColorStop(w < 768 ? .36 : .48,'#f9bc4411');
+   grad.addColorStop(.77,'#ffb442ac');grad.addColorStop(1,'#ffdca888');
+   ctx.strokeStyle=grad;ctx.lineWidth=.85;
+   for(let i=0;i<36;i++){
+     const f=i/35, base=w<768?375:h*.79;
+     ctx.beginPath();
+     for(let x=0;x<=w+5;x+=5){
+       const u=x/w;
+       const y=base+shift*u+Math.min(105,h*.12)*(Math.sin(u*7+phase+f*1.7)*.48+Math.cos(u*9-phase*.7+f)*.32+(f-.5)*1.15);
+       ctx.lineTo(x,y);
+     }
+     ctx.stroke();
+   }
+ }
+ function tick(now){
+   if(now-last>32){phase+=Math.min(now-last,60)*.00063;last=now;shift+=(aim-shift)*.055;paint()}
+   frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+   cancelAnimationFrame(frame);
+   document.body.classList.toggle('still',paused);
+   button.textContent=paused?'Play motion':'Pause motion';
+   if(visible&&!paused)frame=requestAnimationFrame(tick);
+ }
+ new ResizeObserver(()=>{
+   w=c.clientWidth;h=c.clientHeight;const d=Math.min(devicePixelRatio,2);
+   c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);paint();
+ }).observe(c);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(c);
+ c.parentElement.addEventListener('pointermove',e=>{aim=(e.clientY/h-.5)*70});
+ button.onclick=()=>{paused=!paused;sync()};
+ pref.onchange=()=>{paused=pref.matches;sync()};
+ sync();
+})();
+</script>
 </body>
 </html>
