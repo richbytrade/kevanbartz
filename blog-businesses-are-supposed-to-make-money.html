@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://kevanbartz.com/blog-litelawyer.html" />
+    <title>Somewhere Along the Way, We Forgot That Businesses Are Supposed to Make Money | Kevan Bartz</title>
+    <meta name="description" content="Why I’d rather own a boring, profitable business and how that thinking shaped LiteParser and LiteFraction.">
+    <meta name="author" content="Kevan Bartz">
+    <link rel="canonical" href="https://kevanbartz.com/blog-businesses-are-supposed-to-make-money.html">
+    <meta property="og:title" content="Somewhere Along the Way, We Forgot That Businesses Are Supposed to Make Money">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kevanbartz.com/blog-businesses-are-supposed-to-make-money.html">
+    <meta property="og:image" content="https://kevanbartz.com/manhattan-dusk.jpg">
+    <meta property="article:published_time" content="2026-12-28">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Somewhere Along the Way, We Forgot That Businesses Are Supposed to Make Money","author":{"@type":"Person","name":"Kevan Bartz","url":"https://kevanbartz.com/"},"image":"https://kevanbartz.com/manhattan-dusk.jpg","datePublished":"2026-12-28","mainEntityOfPage":"https://kevanbartz.com/blog-businesses-are-supposed-to-make-money.html"}</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #09090b; color: #e4e4e7; font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* NAV */
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            background: rgba(9,9,11,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .nav-link { color: #a1a1aa; transition: color 0.2s; }
+        .nav-link:hover { color: #fff; }
+
+        /* VIDEO HERO */
+        .video-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+            background: #09090b;
+        }
+        @media (max-width: 640px) { .video-hero { height: 280px; } }
+        .video-hero video {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .video-hero .overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(9,9,11,0.15) 0%, rgba(9,9,11,0.65) 100%);
+        }
+
+        /* ARTICLE */
+        .prose-article { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+        .prose-article h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700;
+            color: #fff; margin: 2.5rem 0 1rem; line-height: 1.3;
+        }
+        .prose-article p {
+            color: #a1a1aa; line-height: 1.85; margin-bottom: 1.4rem; font-size: 1.05rem;
+        }
+        .prose-article a { color: #8fad4b; text-decoration: underline; }
+        .prose-article a:hover { color: #b5d46a; }
+        .inline-img {
+            width: 100%; border-radius: 12px; object-fit: cover;
+            margin: 2rem 0; display: block;
+        }
+        .tag {
+            display: inline-block; padding: 0.25rem 0.75rem;
+            border-radius: 9999px; font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.05em; text-transform: uppercase;
+            background: rgba(85,107,47,0.15); color: #8fad4b;
+            border: 1px solid rgba(85,107,47,0.3);
+        }
+        .callout {
+            border-left: 3px solid #556b2f;
+            background: rgba(85,107,47,0.08);
+            border-radius: 0 12px 12px 0;
+            padding: 1.25rem 1.5rem;
+            margin: 2rem 0;
+        }
+        .callout p {
+            color: #c4d9a0; margin: 0; font-style: italic; font-size: 1.05rem;
+        }
+        .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 3rem 0; }
+        .video-hero{height:clamp(245px,38vw,540px);margin-top:70px}
+        .video-hero video{object-position:50% 8%}
+        .video-hero .overlay{background:linear-gradient(transparent 65%,#09090b);pointer-events:none}
+        #playback{position:absolute;bottom:18px;right:5%;background:#09090bc9;color:white;border:1px solid #ffffff60;border-radius:30px;padding:10px 18px;font-size:14px}
+        .prose-article p{color:#c4c4cb;line-height:1.78;font-size:clamp(17px,1.5vw,19px)}
+        .prose-article h1{font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance;margin:20px 0}
+        .prose-article blockquote{font:700 1.6rem/1.4 'Playfair Display',serif;color:#ffca76;border-left:2px solid #edac43;padding-left:22px;margin:35px 0}
+        .prose-article a{color:#bbda89}
+        #mobile-menu{overflow:auto}
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="font-display text-white text-lg tracking-tight hover:text-[#556b2f] transition-colors">Kevan Bartz</a>
+        <div class="flex items-center gap-x-4">
+            <div class="hidden md:flex items-center gap-x-5 text-sm text-zinc-400">
+                <a href="/#ventures"    class="nav-link">Ventures</a>
+                <a href="/#innovations" class="nav-link">Innovations</a>
+                <a href="/#timeline"    class="nav-link">Mission Log</a>
+                <a href="/blog.html"    class="nav-link font-semibold text-white">Blog</a>
+            </div>
+            <a href="/blog.html" class="px-4 py-1.5 border border-zinc-700 rounded-full hover:border-[#556b2f]/60 hover:text-white transition-all text-xs text-zinc-400">← Blog</a>
+            <button id="mobile-menu-btn" aria-label="Toggle navigation" class="md:hidden w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="display:none;" class="fixed inset-0 z-40 bg-zinc-950 pt-20">
+    <div class="px-6 py-8 flex flex-col gap-y-6 text-lg font-medium">
+        <a href="/" class="py-2 text-zinc-300">Home</a>
+        <a href="/#ventures" class="py-2 text-zinc-300">Ventures</a>
+        <a href="/#innovations" class="py-2 text-zinc-300">Innovations</a>
+        <a href="/#timeline" class="py-2 text-zinc-300">Mission Log</a>
+        <a href="/blog.html" class="py-2 text-white font-semibold">Blog</a>
+        <div class="pt-4">
+            <a href="/#contact" class="inline-flex items-center justify-center w-full px-6 py-3.5 rounded-2xl bg-white text-zinc-950 font-semibold">Connect</a>
+        </div>
+    </div>
+</div>
+
+<div class="video-hero">
+    <video muted loop playsinline preload="metadata" poster="/manhattan-dusk.jpg" aria-label="Manhattan skyline at dusk, AI-generated footage" src="/manhattan-dusk.mp4"></video>
+    <div class="overlay"></div>
+    <button type="button" id="playback">Play video</button>
+</div>
+<script>
+{
+ const video=document.querySelector('video'), toggle=document.getElementById('playback');
+ const pref=matchMedia('(prefers-reduced-motion: reduce)');
+ const play=()=>video.play().catch(()=>{toggle.textContent='Play video'});
+ video.onplaying=()=>toggle.textContent='Pause video';
+ video.onpause=()=>toggle.textContent='Play video';
+ toggle.onclick=()=>video.paused?play():video.pause();
+ if(!pref.matches)play();
+ pref.onchange=()=>pref.matches?video.pause():play();
+}
+</script>
+<article style="padding:32px 0 60px">
+    <div class="prose-article">
+        <div class="flex items-center flex-wrap gap-3 text-sm text-zinc-400"><span class="tag">Entrepreneurship</span><time datetime="2026-12-28">December 28, 2026</time> · 6 min read</div>
+        <h1 class="font-display text-white">Somewhere Along the Way, We Forgot That Businesses Are Supposed to Make Money</h1>
+        <div class="pb-6 mb-8 border-b border-zinc-800">By <strong>Kevan Bartz</strong></div>
+        <p>I've never understood the excitement surrounding a company raising $50 million while losing $10 million a year.</p>
+        <p>Somewhere along the way, we started celebrating the ability to spend money more than the ability to make it.</p>
+        <p>Maybe I'm old-fashioned. Maybe it's because I've spent the majority of my professional career building businesses where there wasn't someone waiting around the corner to write another check if things didn't work out.</p>
+        <p>But I've always operated under a relatively simple philosophy.</p>
+        <blockquote>Build something people need. Charge them for it. Spend less than you make. Repeat.</blockquote>
+        <p>Apparently, that's becoming a revolutionary concept.</p>
+        <h2>Revenue Is a Much Better Metric Than Attention</h2>
+        <p>I see a lot of entrepreneurs spending an extraordinary amount of time building their personal brands, announcing partnerships, attending conferences, and talking about what they're going to build.</p>
+        <p>I'm considerably more interested in what they've actually built.</p>
+        <p>How many paying customers do you have? What does it cost to acquire one? How long do they stay? What are your margins? If you stopped raising money tomorrow, would you still have a business six months from now?</p>
+        <p>Those are relatively straightforward questions that often produce surprisingly complicated answers.</p>
+        <p>I've always believed that the most meaningful validation of a business idea is a complete stranger being willing to exchange their money for something you've created.</p>
+        <p>Everything else is speculation until that happens.</p>
+        <h2>I Would Rather Own a Boring, Profitable Business</h2>
+        <p>There is an incredible amount of money to be made solving incredibly uninteresting problems.</p>
+        <p>Document processing. Administrative inefficiencies. Billing. Compliance. Data entry. Business services. Infrastructure.</p>
+        <p>None of these things are particularly exciting to discuss at a cocktail party. They're also problems that businesses spend money addressing every single day.</p>
+        <p>That's part of what led me to build <a href="https://www.liteparser.com">LiteParser</a>.</p>
+        <p>Businesses employ people to spend hours opening documents, locating specific information, and manually transferring that information into spreadsheets and other systems.</p>
+        <p>Why?</p>
+        <p>If technology can accomplish that task in a fraction of the time, there is an opportunity to create something valuable.</p>
+        <p>I don't need to convince someone that artificial intelligence is going to change the world. I need to demonstrate that I can take something that consumes several hours of their day and reduce it to a few minutes.</p>
+        <p>That's a considerably easier conversation to have.</p>
+        <h2>Artificial Intelligence Has Eliminated a Lot of Excuses</h2>
+        <p>When I started building companies, developing a sophisticated software platform required considerably more infrastructure, personnel, capital, and time than it does today.</p>
+        <p>Today, an individual with a laptop, a reasonable understanding of technology, and a willingness to spend an unreasonable amount of time figuring things out can accomplish what previously required an entire development team.</p>
+        <p>I find that fascinating.</p>
+        <p>I also find it interesting that, despite having access to some of the most powerful tools ever created, so many people are still waiting for the perfect circumstances to get started.</p>
+        <p>You don't necessarily need an office. You don't necessarily need employees. You don't necessarily need outside capital. You certainly don't need to spend six months developing a pitch deck before determining whether someone will buy your product.</p>
+        <p>Build it. Put it in front of people. Find out what's wrong with it. Fix it.</p>
+        <p>You'll learn considerably more in that process than you will discussing the idea for the next year.</p>
+        <h2>I Think the Way We Fund Businesses Needs to Change</h2>
+        <p>I've spent time on both sides of the capital equation, and one thing I've become increasingly interested in is the relationship between ownership, capital, and decision-making.</p>
+        <p>Why should someone who believes in a business have limited opportunities to participate in its growth simply because they don't have the ability to write a six-figure check?</p>
+        <p>Conversely, why should a founder with a fundamentally sound business have to spend the majority of their time chasing a relatively small group of investors?</p>
+        <p>Those are some of the questions behind <a href="https://litefraction.com">LiteFraction</a>.</p>
+        <p>The concept is relatively straightforward. What if individuals could participate in fractional ownership of businesses and have a proportional voice in certain decisions affecting those businesses?</p>
+        <p>Imagine supporting a company, following its progress, understanding how capital is being deployed, and participating in decisions rather than simply watching from the sidelines.</p>
+        <p>There are obviously significant regulatory, legal, and operational considerations involved in bringing something like that to market. LiteFraction is currently a demonstration of that concept, but it's an area I intend to continue exploring.</p>
+        <p>I believe there is considerable room for innovation in how businesses are funded and how ownership is structured.</p>
+        <h2>Simple Businesses Are Often Difficult to Build</h2>
+        <p>One thing I've learned through building and exiting multiple companies is that complexity is frequently mistaken for sophistication.</p>
+        <p>I've become increasingly minimalist in the way I approach business.</p>
+        <p>Fewer unnecessary meetings. Fewer layers of management. Fewer recurring expenses. Fewer moving parts. More accountability.</p>
+        <p>I want to understand exactly how a company makes money, where that money goes, and what needs to happen for the business to become more valuable.</p>
+        <p>I've always made operating cash flow positive from day one a priority. That approach forces you to make decisions differently. You become considerably more selective about what you spend money on when that money has to be generated by the business itself.</p>
+        <p>It also gives you something I think a lot of entrepreneurs undervalue.</p>
+        <p>Freedom.</p>
+        <p>The freedom to make decisions without constantly worrying about the next capital raise. The freedom to turn down bad opportunities. The freedom to build something on your own terms.</p>
+        <h2>What Actually Interests Me Going Forward</h2>
+        <p>At this point in my career, I'm considerably less interested in building the largest company possible and considerably more interested in building the most efficient one possible.</p>
+        <p>I'm interested in businesses that can generate meaningful revenue with minimal overhead. Technology that eliminates unnecessary work. Intellectual property that continues to produce value long after the initial development is complete. Platforms that fundamentally improve how existing industries operate.</p>
+        <p>I'd rather have five exceptionally capable people operating a highly profitable company than 500 people working for a company that needs another round of funding to make payroll.</p>
+        <p>I don't particularly care how impressive the office is, how many employees are on LinkedIn, or what someone decided the company was worth during its last funding round.</p>
+        <blockquote>Show me the financials.</blockquote>
+        <p>At the end of the day, raising money is an accomplishment. Building a product is an accomplishment. Scaling a company is an accomplishment.</p>
+        <p>But building a company that people willingly pay, that consistently generates profit, and that can operate independently of your constant involvement?</p>
+        <p>That's what interests me.</p>
+        <p>Everything else is just noise.</p>
+        <hr class="divider" />
+
+        <div class="flex items-center justify-between pb-4">
+            <a href="/blog.html" class="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm">
+                <i class="fa-solid fa-arrow-left text-xs"></i> Back to Blog
+            </a>
+            <span class="text-zinc-600 text-sm">Kevan Bartz · December 2026</span>
+        </div>
+
+    </div>
+</article>
+
+<!-- FOOTER -->
+<footer class="border-t border-zinc-800/60 py-10 text-center">
+    <p class="text-zinc-600 text-sm">© 2026 Kevan Bartz. All rights reserved.</p>
+    <div class="flex justify-center gap-6 mt-4">
+        <a href="/" class="text-zinc-500 hover:text-white text-sm transition-colors">Home</a>
+        <a href="/blog.html" class="text-zinc-500 hover:text-white text-sm transition-colors">Blog</a>
+        <a href="/#contact" class="text-zinc-500 hover:text-white text-sm transition-colors">Contact</a>
+    </div>
+</footer>
+
+<script>
+(function(){
+    var btn = document.getElementById('mobile-menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    var open = false;
+    if(btn && menu){
+        btn.addEventListener('click', function(){
+            open = !open;
+            menu.style.display = open ? 'block' : 'none';
+            btn.innerHTML = open ? '<i class="fa-solid fa-xmark text-xl"></i>' : '<i class="fa-solid fa-bars text-xl"></i>';
+        });
+        menu.querySelectorAll('a').forEach(function(a){
+            a.addEventListener('click', function(){
+                open = false; menu.style.display = 'none';
+                btn.innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+            });
+        });
+    }
+})();
+</script>
+</body>
+</html>
