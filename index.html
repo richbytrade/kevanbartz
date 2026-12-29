@@ -334,9 +334,17 @@
         .featured-venture a:hover{text-decoration:underline}
         .featured-venture figure{text-align:center;font-size:13px;color:#c5c9bd}
         .featured-venture svg{width:min(100%,220px);margin:0 auto 12px}
-        .featured-venture circle:last-of-type{animation:slice 4s ease-in-out infinite}
-        @keyframes slice{50%{translate:6px -6px}}
-        .still #litefraction circle,.still header *{animation:none!important}
+        .still .featured-venture svg *,.still header *{animation:none!important}
+        .share-sweep{animation:share-fill 5s ease-in-out infinite}
+        @keyframes share-fill{0%,100%{stroke-dashoffset:5}45%,78%{stroke-dashoffset:0}}
+        .fund-flow{stroke:#ffe5a4;stroke-width:4;stroke-linecap:round;stroke-dasharray:18 122;opacity:0;animation:fund-send 3.8s ease-in-out infinite}
+        @keyframes fund-send{0%{stroke-dashoffset:18;opacity:0}10%,53%{opacity:1}66%,100%{stroke-dashoffset:-120;opacity:0}}
+        .fund-nodes{animation:fund-receive 3.8s ease-in-out infinite}
+        @keyframes fund-receive{0%,48%,100%{fill:#222e20;stroke:#9fb980}66%,73%{fill:#405632;stroke:#e2f6a9}}
+        .balance-arm{transform-origin:120px 30px;animation:weigh 6s ease-in-out infinite}
+        .balance-pan{animation:weigh 6s ease-in-out infinite;animation-name:level-pan}
+        @keyframes weigh{0%,45%,55%,100%{transform:rotate(0)}22%{transform:rotate(10deg)}78%{transform:rotate(-10deg)}}
+        @keyframes level-pan{0%,45%,55%,100%{transform:rotate(0)}22%{transform:rotate(-10deg)}78%{transform:rotate(10deg)}}
         .mindset-bento{grid-auto-rows:auto}
         .mindset-body{color:#acacb5}
         @media(min-width:901px){.mindset-card:last-child{grid-column:span 3}}
@@ -582,7 +590,13 @@
             <figure>
                 <svg viewBox="0 0 220 220" aria-hidden="true">
                     <circle cx="110" cy="110" r="86" fill="none" stroke="#41483a" stroke-width="26" pathLength="20" stroke-dasharray=".94 .06"/>
-                    <circle cx="110" cy="110" r="86" fill="none" stroke="#f7af36" stroke-width="26" pathLength="20" stroke-dasharray=".94 .06 .94 .06 .94 .06 .94 .06 .94 16" transform="rotate(-90 110 110)"/>
+                    <g transform="rotate(-90 110 110)" fill="none" stroke-width="26" stroke-dasharray=".94 .06 .94 .06 .94 .06 .94 .06 .94 16">
+                        <circle cx="110" cy="110" r="86" stroke="#aa742a" pathLength="20"/>
+                        <mask id="share-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="220">
+                            <circle class="share-sweep" cx="110" cy="110" r="86" stroke="white" stroke-width="30" pathLength="20" stroke-dasharray="5 20"/>
+                        </mask>
+                        <circle cx="110" cy="110" r="86" stroke="#ffc04e" pathLength="20" mask="url(#share-mask)"/>
+                    </g>
                     <text x="110" y="118" text-anchor="middle" fill="white" font-size="32" font-weight="600">25%</text>
                 </svg>
                 <figcaption>Example: 25% ownership, 25% voting power</figcaption>
@@ -620,9 +634,14 @@
             <figure aria-hidden="true">
                 <svg viewBox="0 0 240 164" fill="none" stroke="#e7b866" stroke-width="1.6">
                     <path d="M120 54v26M40 102V80h160v22M120 80v22"/>
+                    <g class="fund-flow">
+                        <path pathLength="120" d="M120 54V80H40V102"/>
+                        <path pathLength="120" d="M120 54V102"/>
+                        <path pathLength="120" d="M120 54V80H200V102"/>
+                    </g>
                     <rect x="72" y="6" width="96" height="48" rx="9" fill="#322a1c"/>
                     <path d="M96 39h48M100 23l20-9 20 9zM104 27v9m11-9v9m10-9v9m11-9v9"/>
-                    <g stroke="#9fb980" fill="#222e20"><rect x="6" y="102" width="68" height="52" rx="8"/><rect x="86" y="102" width="68" height="52" rx="8"/><rect x="166" y="102" width="68" height="52" rx="8"/></g>
+                    <g class="fund-nodes" stroke="#9fb980" fill="#222e20"><rect x="6" y="102" width="68" height="52" rx="8"/><rect x="86" y="102" width="68" height="52" rx="8"/><rect x="166" y="102" width="68" height="52" rx="8"/></g>
                     <path d="M25 118h30m-30 10h30m-30 10h19M109 140v-12m11 12v-24m11 24v-17M185 118h30v21h-30zM185 118l15 12 15-12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
                 </svg>
                 <figcaption>Fund terms, portfolio tracking and investor updates</figcaption>
@@ -640,10 +659,19 @@
             </div>
             <figure aria-hidden="true">
                 <svg viewBox="0 0 240 164" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                    <path d="M120 10V137M91 140H149M77 149H163M36 46Q78 46 120 30Q162 46 204 46" stroke="#efbc69" stroke-width="4"/>
+                    <path d="M120 10V137M91 140H149M77 149H163" stroke="#efbc69" stroke-width="4"/>
+                    <g class="balance-arm">
+                        <path d="M36 46Q78 46 120 30Q162 46 204 46" stroke="#efbc69" stroke-width="4"/>
+                        <g class="balance-pan" style="transform-origin:50px 45px">
+                            <path d="M18 96L50 45 82 96" stroke="#aacbe5" stroke-width="2"/>
+                            <path d="M16 96H84C76 125 24 125 16 96Z" fill="#324c64" stroke="#efbc69" stroke-width="2.5"/>
+                        </g>
+                        <g class="balance-pan" style="transform-origin:190px 45px">
+                            <path d="M158 96L190 45 222 96" stroke="#aacbe5" stroke-width="2"/>
+                            <path d="M156 96H224C216 125 164 125 156 96Z" fill="#324c64" stroke="#efbc69" stroke-width="2.5"/>
+                        </g>
+                    </g>
                     <path d="M120 20L130 30 120 40 110 30Z" fill="#efbc69" stroke="#1a2531" stroke-width="3"/>
-                    <path d="M18 96L50 46 82 96M158 96L190 46 222 96" stroke="#aacbe5" stroke-width="2"/>
-                    <path d="M16 96H84C76 125 24 125 16 96ZM156 96H224C216 125 164 125 156 96Z" fill="#324c64" stroke="#efbc69" stroke-width="2.5"/>
                 </svg>
                 <figcaption>Legal services and case management</figcaption>
             </figure>
